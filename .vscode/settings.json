@@ -2,6 +2,9 @@
   "css.lint.unknownProperties": "ignore",
   "scss.lint.unknownProperties": "ignore",
   "less.lint.unknownProperties": "ignore",
+  "yaml.schemas": {
+    "./schemas/portfolio-case.schema.json": "src/portfolio/*/index.yml"
+  },
   "cSpell.words": [
     "apptio",
     "chargeback",

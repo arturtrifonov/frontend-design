@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import yaml from 'js-yaml';
+import Ajv from 'ajv';
 
 const ROOT = process.cwd();
 
@@ -126,47 +127,41 @@ async function loadCollectionEntryData(relPath) {
 	return loadMarkdownFrontMatter(relPath);
 }
 
-function validatePortfolioEntry(file, data) {
-	const root = reqObject(file, 'root', data);
-	if (!root) return;
+function formatSchemaPath(instancePath) {
+	if (!instancePath) return 'root';
+	return instancePath
+		.slice(1)
+		.split('/')
+		.map((part) => (/^\d+$/.test(part) ? `[${part}]` : `.${part}`))
+		.join('')
+		.replace(/^\./, '');
+}
 
-	reqString(file, 'layout', root.layout);
-	reqString(file, 'title', root.title);
-	reqString(file, 'heading', root.heading);
-	reqNumber(file, 'order', root.order);
-
-	if (root.nda !== undefined) reqBoolean(file, 'nda', root.nda);
-
-	const coverImgs = reqArray(file, 'cover_imgs', root.cover_imgs);
-	if (coverImgs && coverImgs.length === 0) {
-		fail(file, 'cover_imgs', 'must contain at least one item');
+function formatSchemaError(error) {
+	if (error.keyword === 'additionalProperties') {
+		return `unknown field "${error.params.additionalProperty}"`;
 	}
-	if (coverImgs) {
-		coverImgs.forEach((item, index) => {
-			reqString(file, `cover_imgs[${index}]`, item);
-		});
+	if (error.keyword === 'discriminator') {
+		return `unknown block type "${error.params.tagValue}"`;
 	}
-
-	const imgs = root.imgs === undefined ? null : reqArray(file, 'imgs', root.imgs);
-	if (imgs) {
-		imgs.forEach((item, index) => {
-			const base = `imgs[${index}]`;
-			if (typeof item === 'string') {
-				reqString(file, base, item);
-				return;
-			}
-
-			const obj = reqObject(file, base, item);
-			if (!obj) return;
-			reqString(file, `${base}.type`, obj.type);
-			reqString(file, `${base}.name`, obj.name);
-		});
+	if (error.keyword === 'enum') {
+		return `must be one of: ${error.params.allowedValues.join(', ')}`;
 	}
+	return error.message;
+}
 
-	if (root.tags !== undefined) {
-		const tags = reqArray(file, 'tags', root.tags);
-		if (tags) tags.forEach((tag, index) => reqString(file, `tags[${index}]`, tag));
-	}
+function validateWithSchema(file, data, validate) {
+	if (validate(data)) return;
+	validate.errors.forEach((error) => {
+		fail(file, formatSchemaPath(error.instancePath), formatSchemaError(error));
+	});
+}
+
+async function loadSchemaValidator(relPath) {
+	const ajv = new Ajv({ allErrors: true, allowUnionTypes: true, discriminator: true });
+	ajv.addKeyword({ keyword: 'defaultSnippets' });
+	const schema = JSON.parse(await fs.readFile(path.join(ROOT, relPath), 'utf8'));
+	return ajv.compile(schema);
 }
 
 function validatePublicationsEntry(file, data) {
@@ -393,6 +388,7 @@ async function main() {
 	const i18n = await loadYaml('src/_data/i18n.yml');
 	const portfolioFiles = await listCollectionEntryFiles('src/portfolio');
 	const publicationsFiles = await listCollectionEntryFiles('src/publications');
+	const validatePortfolioEntry = await loadSchemaValidator('schemas/portfolio-case.schema.json');
 
 	validateHome('src/pages/home/index.yml', await loadYaml('src/pages/home/index.yml'));
 	validateGlobal('src/_data/global.yml', await loadYaml('src/_data/global.yml'));
@@ -401,7 +397,7 @@ async function main() {
 
 	for (const file of portfolioFiles) {
 		const data = await loadCollectionEntryData(file);
-		if (data) validatePortfolioEntry(file, data);
+		if (data) validateWithSchema(file, data, validatePortfolioEntry);
 	}
 
 	for (const file of publicationsFiles) {

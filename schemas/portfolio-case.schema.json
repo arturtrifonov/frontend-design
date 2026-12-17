@@ -1,0 +1,531 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"$id": "portfolio-case.schema.json",
+	"title": "Portfolio case",
+	"description": "Data contract for src/portfolio/<slug>/index.yml. Relative image paths resolve to src/portfolio/<slug>/img/.",
+	"type": "object",
+	"additionalProperties": false,
+	"required": ["layout", "order", "title", "heading", "cover_imgs"],
+	"properties": {
+		"layout": {
+			"description": "portfolio-case.njk: long-form case built from sections. case.njk: legacy case rendered as a list of images (imgs).",
+			"enum": ["portfolio-case.njk", "case.njk"]
+		},
+		"order": {
+			"description": "Position in portfolio lists, ascending.",
+			"type": "number"
+		},
+		"title": {
+			"description": "Browser tab title.",
+			"$ref": "#/definitions/text"
+		},
+		"heading": {
+			"description": "Case heading in the hero and portfolio cards.",
+			"$ref": "#/definitions/text"
+		},
+		"description": {
+			"description": "Short summary for portfolio cards. Also the hero lead when hero.lead is empty. Markdown.",
+			"$ref": "#/definitions/text"
+		},
+		"role": {
+			"description": "My role. Shown in the hero meta and portfolio cards. Markdown.",
+			"$ref": "#/definitions/text"
+		},
+		"focus": {
+			"description": "Focus label for portfolio cards.",
+			"$ref": "#/definitions/text"
+		},
+		"area": {
+			"description": "Area of work shown in the hero meta. Markdown.",
+			"$ref": "#/definitions/text"
+		},
+		"tags": {
+			"description": "Labels in the hero and portfolio cards.",
+			"type": "array",
+			"items": { "$ref": "#/definitions/text" }
+		},
+		"nda": {
+			"description": "Marks the case as NDA in portfolio cards.",
+			"type": "boolean"
+		},
+		"external": {
+			"description": "Domain without protocol. Turns the portfolio card into an external link.",
+			"type": "string",
+			"pattern": "^(?!https?://)[^/\\s]+"
+		},
+		"cover_imgs": {
+			"description": "Cover images for portfolio cards, file names in img/.",
+			"type": "array",
+			"minItems": 1,
+			"items": { "$ref": "#/definitions/text" }
+		},
+		"imgs": {
+			"description": "case.njk only: images (png name without extension) or videos rendered one after another.",
+			"type": "array",
+			"items": {
+				"description": "Image name, or an object for a video.",
+				"type": ["string", "object"],
+				"minLength": 1,
+				"additionalProperties": false,
+				"required": ["type", "name"],
+				"properties": {
+					"type": { "const": "mp4" },
+					"name": {
+						"description": "Video file name in img/ without .mp4.",
+						"$ref": "#/definitions/text"
+					}
+				}
+			}
+		},
+		"theme": {
+			"description": "Color theme applied to sections and the contact section.",
+			"enum": ["cost-explorer"]
+		},
+		"hero": { "$ref": "#/definitions/hero" },
+		"sections": {
+			"description": "Case sections, rendered top to bottom.",
+			"type": "array",
+			"items": { "$ref": "#/definitions/section" }
+		},
+		"contact_section": { "$ref": "#/definitions/contactSection" }
+	},
+	"definitions": {
+		"text": {
+			"type": "string",
+			"minLength": 1
+		},
+		"markdown": {
+			"description": "Markdown.",
+			"type": "string",
+			"minLength": 1
+		},
+		"imageSize": {
+			"type": "integer",
+			"minimum": 1
+		},
+		"hero": {
+			"description": "Case hero. heading and lead fall back to the root heading and description.",
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"heading": { "$ref": "#/definitions/text" },
+				"lead": { "$ref": "#/definitions/markdown" },
+				"image": {
+					"description": "File name in img/ or an absolute path.",
+					"$ref": "#/definitions/text"
+				},
+				"image_alt": { "type": "string" },
+				"picture_tone": {
+					"description": "Background behind the hero image.",
+					"enum": ["primary", "alt", "bg-secondary"]
+				}
+			}
+		},
+		"section": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"eyebrow": {
+					"description": "Small label above the heading.",
+					"$ref": "#/definitions/text"
+				},
+				"heading": { "$ref": "#/definitions/text" },
+				"lead": { "$ref": "#/definitions/markdown" },
+				"content": {
+					"description": "Markdown text, or a list of content blocks.",
+					"type": ["string", "array"],
+					"minLength": 1,
+					"minItems": 1,
+					"items": { "$ref": "#/definitions/block" }
+				},
+				"content_columns": {
+					"description": "Width of the content area in grid columns. Works with block content only.",
+					"enum": [2, 3, 4, 5]
+				},
+				"tail": {
+					"description": "Text after the content. Takes priority over conclusion.",
+					"$ref": "#/definitions/markdown"
+				},
+				"conclusion": {
+					"description": "Text after the content.",
+					"$ref": "#/definitions/markdown"
+				},
+				"decor": {
+					"description": "Decorative images placed in the section background.",
+					"type": "array",
+					"items": { "$ref": "#/definitions/decor" }
+				},
+				"extra_class": { "$ref": "#/definitions/text" }
+			},
+			"defaultSnippets": [
+				{
+					"label": "section",
+					"description": "Section with a heading and content blocks",
+					"body": {
+						"eyebrow": "$1",
+						"heading": "$2",
+						"lead": "$3",
+						"content": [{ "type": "content-text", "content": "$4" }]
+					}
+				}
+			]
+		},
+		"decor": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["type", "image", "width", "height"],
+			"properties": {
+				"type": {
+					"description": "Placement in the section.",
+					"enum": ["content-bottom-fill", "content-bottom-right", "bg-bottom-fill"]
+				},
+				"image": {
+					"description": "File name in img/ or an absolute path.",
+					"$ref": "#/definitions/text"
+				},
+				"width": { "$ref": "#/definitions/imageSize" },
+				"height": { "$ref": "#/definitions/imageSize" }
+			}
+		},
+		"block": {
+			"description": "Content block. Pick a type to see its fields.",
+			"type": "object",
+			"required": ["type"],
+			"discriminator": { "propertyName": "type" },
+			"oneOf": [
+				{ "$ref": "#/definitions/contentText" },
+				{ "$ref": "#/definitions/contentList" },
+				{ "$ref": "#/definitions/contentColumns" },
+				{ "$ref": "#/definitions/table" },
+				{ "$ref": "#/definitions/datatable" },
+				{ "$ref": "#/definitions/designSolution" }
+			]
+		},
+		"contentText": {
+			"description": "Heading and a markdown text.",
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["type"],
+			"properties": {
+				"type": { "const": "content-text" },
+				"heading": { "$ref": "#/definitions/text" },
+				"content": { "$ref": "#/definitions/markdown" }
+			},
+			"defaultSnippets": [
+				{
+					"label": "content-text",
+					"description": "Heading and a markdown text",
+					"body": { "type": "content-text", "heading": "$1", "content": "$2" }
+				}
+			]
+		},
+		"contentList": {
+			"description": "Bulleted or numbered list.",
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["type", "items"],
+			"properties": {
+				"type": { "const": "content-list" },
+				"heading": { "$ref": "#/definitions/text" },
+				"ordered": {
+					"description": "Numbered list.",
+					"type": "boolean"
+				},
+				"columns": { "enum": [2, 3] },
+				"items": {
+					"type": "array",
+					"minItems": 1,
+					"items": {
+						"description": "Markdown text, or an object with a custom marker.",
+						"type": ["string", "object"],
+						"minLength": 1,
+						"additionalProperties": false,
+						"required": ["text"],
+						"properties": {
+							"text": { "$ref": "#/definitions/markdown" },
+							"label": {
+								"description": "Custom marker instead of the number or bullet.",
+								"$ref": "#/definitions/text"
+							}
+						}
+					}
+				}
+			},
+			"defaultSnippets": [
+				{
+					"label": "content-list",
+					"description": "Bulleted or numbered list",
+					"body": { "type": "content-list", "heading": "$1", "items": ["$2"] }
+				}
+			]
+		},
+		"contentColumns": {
+			"description": "Markdown texts placed in columns.",
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["type", "items"],
+			"properties": {
+				"type": { "const": "content-columns" },
+				"heading": { "$ref": "#/definitions/text" },
+				"columns": { "enum": [2, 3] },
+				"items": {
+					"type": "array",
+					"minItems": 1,
+					"items": { "$ref": "#/definitions/markdown" }
+				}
+			},
+			"defaultSnippets": [
+				{
+					"label": "content-columns",
+					"description": "Markdown texts placed in columns",
+					"body": { "type": "content-columns", "columns": 2, "items": ["$1", "$2"] }
+				}
+			]
+		},
+		"table": {
+			"description": "Table inside the content width.",
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["type", "columns", "rows"],
+			"properties": {
+				"type": { "const": "table" },
+				"heading": { "$ref": "#/definitions/text" },
+				"size": { "$ref": "#/definitions/tableSize" },
+				"layout": { "$ref": "#/definitions/tableLayout" },
+				"preview_rows": { "$ref": "#/definitions/tablePreviewRows" },
+				"columns": { "$ref": "#/definitions/tableColumns" },
+				"rows": { "$ref": "#/definitions/tableRows" }
+			},
+			"defaultSnippets": [
+				{
+					"label": "table",
+					"description": "Table inside the content width",
+					"body": {
+						"type": "table",
+						"heading": "$1",
+						"columns": [{ "key": "name", "heading": "$2" }],
+						"rows": [{ "name": "$3" }]
+					}
+				}
+			]
+		},
+		"datatable": {
+			"description": "Wide table with horizontal scroll.",
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["type", "columns", "rows"],
+			"properties": {
+				"type": { "const": "datatable" },
+				"heading": { "$ref": "#/definitions/text" },
+				"size": { "$ref": "#/definitions/tableSize" },
+				"layout": { "$ref": "#/definitions/tableLayout" },
+				"preview_rows": { "$ref": "#/definitions/tablePreviewRows" },
+				"columns": { "$ref": "#/definitions/tableColumns" },
+				"rows": { "$ref": "#/definitions/tableRows" }
+			},
+			"defaultSnippets": [
+				{
+					"label": "datatable",
+					"description": "Wide table with horizontal scroll",
+					"body": {
+						"type": "datatable",
+						"size": "s",
+						"columns": [{ "key": "name", "heading": "$1" }],
+						"rows": [{ "name": "$2" }]
+					}
+				}
+			]
+		},
+		"tableSize": {
+			"description": "s: compact; tones render as colored text with an icon instead of labels.",
+			"enum": ["s"]
+		},
+		"tableLayout": {
+			"description": "blocks: rows turn into cards on narrow screens.",
+			"enum": ["blocks"]
+		},
+		"tablePreviewRows": {
+			"description": "Rows shown before the \"View all\" button.",
+			"type": "integer",
+			"minimum": 1
+		},
+		"tableColumns": {
+			"type": "array",
+			"minItems": 1,
+			"items": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": ["key"],
+				"properties": {
+					"key": {
+						"description": "Row field this column reads.",
+						"$ref": "#/definitions/text"
+					},
+					"heading": { "type": "string" },
+					"width": { "$ref": "#/definitions/cssSize" },
+					"min_width": { "$ref": "#/definitions/cssSize" },
+					"max_width": { "$ref": "#/definitions/cssSize" },
+					"extra_class": { "$ref": "#/definitions/text" }
+				}
+			}
+		},
+		"cssSize": {
+			"description": "Number in px, or a CSS length.",
+			"type": ["number", "string"]
+		},
+		"tableRows": {
+			"description": "Each row maps column keys to cells.",
+			"type": "array",
+			"minItems": 1,
+			"items": {
+				"type": "object",
+				"additionalProperties": { "$ref": "#/definitions/tableCell" }
+			}
+		},
+		"tableCell": {
+			"description": "Markdown text, or an object for a label or a value with an icon.",
+			"type": ["string", "object"],
+			"minLength": 1,
+			"additionalProperties": false,
+			"required": ["text"],
+			"properties": {
+				"text": { "$ref": "#/definitions/text" },
+				"tone": {
+					"description": "Label tone. In size s tables only success, warning and error color the text.",
+					"enum": [
+						"success", "warning", "error",
+						"amber", "blue", "cyan", "emerald", "fuchsia", "orange",
+						"pink", "purple", "rose", "sky", "teal", "violet"
+					]
+				},
+				"icon": {
+					"description": "Icon path in src/_includes/icons without .svg, for example choice-and-validation/check.",
+					"type": "string",
+					"pattern": "^[a-z0-9-]+/[a-z0-9_-]+$"
+				}
+			}
+		},
+		"designSolution": {
+			"description": "Screens or a Figma prototype with problem, solution, advantages and risks.",
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["type"],
+			"properties": {
+				"type": { "const": "design-solution" },
+				"images": {
+					"description": "One image, or several shown as a slider.",
+					"type": "array",
+					"minItems": 1,
+					"items": {
+						"type": "object",
+						"additionalProperties": false,
+						"required": ["src", "width", "height"],
+						"properties": {
+							"src": {
+								"description": "File name in img/ or an absolute path.",
+								"$ref": "#/definitions/text"
+							},
+							"alt": { "type": "string" },
+							"width": { "$ref": "#/definitions/imageSize" },
+							"height": { "$ref": "#/definitions/imageSize" },
+							"description": {
+								"description": "Slide caption. Falls back to caption, then alt.",
+								"$ref": "#/definitions/text"
+							},
+							"caption": { "$ref": "#/definitions/text" }
+						}
+					}
+				},
+				"prototype": {
+					"description": "Figma prototype, shown when there are no images.",
+					"type": "object",
+					"additionalProperties": false,
+					"required": ["src"],
+					"properties": {
+						"src": {
+							"description": "Figma prototype link (figma.com/proto/...).",
+							"type": "string",
+							"pattern": "^https?://"
+						},
+						"title": { "$ref": "#/definitions/text" },
+						"height": {
+							"description": "Frame height in px. Default 704.",
+							"$ref": "#/definitions/imageSize"
+						},
+						"description": { "$ref": "#/definitions/text" }
+					}
+				},
+				"primary": {
+					"description": "Main points. The first two get the problem and solution icons.",
+					"type": "array",
+					"items": {
+						"type": "object",
+						"additionalProperties": false,
+						"properties": {
+							"heading": { "$ref": "#/definitions/text" },
+							"content": { "$ref": "#/definitions/markdown" }
+						}
+					}
+				},
+				"secondary": {
+					"description": "Supporting points, such as advantages and risks.",
+					"type": "array",
+					"items": {
+						"type": "object",
+						"additionalProperties": false,
+						"properties": {
+							"heading": { "$ref": "#/definitions/text" },
+							"items": {
+								"type": "array",
+								"items": { "$ref": "#/definitions/markdown" }
+							},
+							"content": { "$ref": "#/definitions/markdown" }
+						}
+					}
+				}
+			},
+			"defaultSnippets": [
+				{
+					"label": "design-solution",
+					"description": "Screens with problem, solution, advantages and risks",
+					"body": {
+						"type": "design-solution",
+						"images": [{ "src": "$1", "alt": "$2", "width": 1400, "height": 900 }],
+						"primary": [
+							{ "heading": "Problem", "content": "$3" },
+							{ "heading": "Solution", "content": "$4" }
+						],
+						"secondary": [
+							{ "heading": "Advantages", "items": ["$5"] },
+							{ "heading": "Risks to avoid", "items": ["$6"] }
+						]
+					}
+				}
+			]
+		},
+		"contactSection": {
+			"description": "Closing section with contact links from global.yml.",
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"id": { "$ref": "#/definitions/text" },
+				"heading": { "$ref": "#/definitions/text" },
+				"lead": { "$ref": "#/definitions/markdown" },
+				"image": {
+					"type": "object",
+					"additionalProperties": false,
+					"required": ["src", "width", "height"],
+					"properties": {
+						"src": {
+							"description": "File name in img/ or an absolute path.",
+							"$ref": "#/definitions/text"
+						},
+						"alt": { "type": "string" },
+						"width": { "$ref": "#/definitions/imageSize" },
+						"height": { "$ref": "#/definitions/imageSize" }
+					}
+				}
+			}
+		}
+	}
+}

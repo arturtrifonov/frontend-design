@@ -17,6 +17,7 @@ This file is the source of truth for implementation rules that AI agents must fo
 - Source of truth for i18n strategy/locales: `src/_data/i18n.yml`.
 - Source of truth for UI components: `src/_includes/*.njk` (`button`, `link`, `icon`, etc.).
 - Source of truth for macro API contracts: `docs/components.md`.
+- Source of truth for portfolio case data contracts: `schemas/portfolio-case.schema.json`. Update it in the same task when a case layout or content block gains, renames or drops a field.
 - Source of truth for styles: `src/css/blocks/*.css` (one block = one file).
 - Do not duplicate logic or SVG markup in local templates if a shared macro/component already exists.
 

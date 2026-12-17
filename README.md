@@ -27,7 +27,7 @@ Macro contracts are documented in:
 - `npm run start` — local dev server
 - `npm run build` — production build
 - `npm run lint:css` — stylelint check
-- `npm run lint:data` — YAML content contracts validation
+- `npm run lint:data` — YAML content contracts validation (portfolio cases are checked against `schemas/portfolio-case.schema.json`)
 - `npm run lint:all:strict` — mandatory full lint suite (`css` + `data` + strict contracts)
 - `npm run fix:css` — stylelint autofix
 
@@ -40,3 +40,8 @@ Macro contracts are documented in:
 - `src/_data/i18n.yml` — locale list + URL strategy
 - `src/css` — tokens, utilities, and block styles
 - `docs/components.md` — macro API contracts
+- `schemas` — JSON Schemas for content files
+
+## Editing Content in VS Code
+
+Install the recommended `YAML` extension (`redhat.vscode-yaml`). Portfolio cases (`src/portfolio/*/index.yml`) then get field autocomplete, hover descriptions, block snippets (`Ctrl+Space` in a `content` list) and inline errors from `schemas/portfolio-case.schema.json`.
