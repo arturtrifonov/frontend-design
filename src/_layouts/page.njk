@@ -20,16 +20,30 @@
 		<link rel="apple-touch-icon" href="/img/favicons/180.png">
 		<link rel="manifest" href="/manifest.json">
 
+		{% set pageUrl = meta.url ~ page.url.slice(1) %}
+		{% set pageDescription = description or meta.siteDescription %}
+		{% set pageImage = '/img/favicons/og.png' %}
+		{% if cover_imgs and cover_imgs.length %}
+			{% set pageImage = page.url ~ 'img/' ~ cover_imgs[0] %}
+		{% elif cover %}
+			{% set pageImage = cover %}
+		{% endif %}
+
+		<meta name="description" content="{{ pageDescription }}">
+		{% if noindex %}
+			<meta name="robots" content="noindex">
+		{% else %}
+			<link rel="canonical" href="{{ pageUrl }}">
+		{% endif %}
+
 		<meta property="og:title" content="{{ title if (page.url != '/') }}{{ ' | ' if (page.url != '/') }}{{ meta.siteName }}" />
-		<meta property="og:image" content="/img/favicons/og.png" />
+		<meta property="og:description" content="{{ pageDescription }}" />
+		<meta property="og:image" content="{{ meta.url }}{{ pageImage.slice(1) }}" />
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="{{ meta.siteName }}" />
-		{% if page.url != '/' %}
-			<meta property="og:url" content="{{ meta.url }}{{ page.url.slice(1) }}" />
-		{% else %}
-			<meta property="og:url" content="{{ meta.url }}{{ activePage }}/" />
-		{% endif %}
+		<meta property="og:url" content="{{ pageUrl }}" />
 		<meta property="og:locale" content="{{ currentLocaleMeta.ogLocale or 'en_GB' }}" />
+		<meta name="twitter:card" content="summary_large_image" />
 	</head>
 
 		<body class="page__body{% if isPlainPage %} page__body_view_plain{% endif %}">

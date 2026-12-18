@@ -41,6 +41,15 @@ Macro contracts are documented in:
 - `src/css` — tokens, utilities, and block styles
 - `docs/components.md` — macro API contracts
 - `schemas` — JSON Schemas for content files
+- `src/sitemap.njk`, `src/robots.njk` — generated `sitemap.xml` and `robots.txt`
+
+## Link Previews and SEO
+
+`src/_layouts/page.njk` builds the meta description, canonical URL and Open Graph tags for every page:
+
+- description: page `description`, or `meta.siteDescription` from `src/_data/meta.js`;
+- preview image: the first `cover_imgs` item of a portfolio case, the `cover` of a publication, or `/img/favicons/og.png`;
+- `noindex: true` in page data adds `<meta name="robots" content="noindex">` and removes the page from `sitemap.xml`.
 
 ## Editing Content in VS Code
 
