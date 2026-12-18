@@ -16,6 +16,8 @@ cover_imgs:
 
 hero:
   image: hero.svg
+  image_width: 680
+  image_height: 863
   picture_tone: bg-secondary
   image_alt: Abstract blurred product dashboard screenshot
   lead: 'Helps to understand spending on cloud tools: observe trends, make predictions, and optimize cost'
@@ -270,7 +272,7 @@ sections:
             apptio: { text: No, tone: error, icon: choice-and-validation/cross }
             cloudhealth: { text: No, tone: error, icon: choice-and-validation/cross }
             spot: { text: No, tone: error, icon: choice-and-validation/cross }
-    conclusion: |
+    tail: |
       Specialized FinOps tools, especially Harness, were the closest reference for multicloud cost visibility.
 
       Native cloud tools had useful patterns, but mostly worked within their own ecosystems or required a custom BI layer for advanced analysis

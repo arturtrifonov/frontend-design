@@ -255,6 +255,8 @@ function validateHome(file, data) {
 		reqString(file, 'hero.heading', hero.heading);
 		reqString(file, 'hero.text', hero.text);
 		reqString(file, 'hero.image', hero.image);
+		reqNumber(file, 'hero.image_width', hero.image_width);
+		reqNumber(file, 'hero.image_height', hero.image_height);
 		optString(file, 'hero.image_alt', hero.image_alt);
 		if (hero.portrait !== undefined) reqBoolean(file, 'hero.portrait', hero.portrait);
 		if (hero.cta !== undefined) validateCta(file, 'hero.cta', hero.cta);

@@ -137,6 +137,8 @@ Inputs (`hero` object):
 - `heading_suffix` (optional, plain string): trailing fragment appended after `heading_highlight`
 - `text` (optional, markdown string)
 - `image` (optional, string URL/path)
+- `image_width` (required with `image`, number): intrinsic image width
+- `image_height` (required with `image`, number): intrinsic image height
 - `image_alt` (optional, string)
 - `cta` (optional, array of CTA items)
 
@@ -190,6 +192,8 @@ Inputs (`hero` object):
 - `heading` (optional, plain string)
 - `lead` (optional, markdown string)
 - `image` (optional, string URL/path): short filenames are resolved as `img/<filename>` relative to the case page
+- `image_width` (required with `image`, number): intrinsic image width
+- `image_height` (required with `image`, number): intrinsic image height
 - `image_alt` (optional, string)
 - `picture_tone` (optional, string): `primary`, `alt`, `bg-secondary`; if missing, gradient background is used
 
@@ -245,8 +249,7 @@ Inputs (`data` object):
 - `lead` (optional, markdown string)
 - `content` (optional, markdown string): plain section markdown body
 - `content_columns` (optional, number): container width in grid columns (`2`, `3`, `4`, `5`), maps to `section__container_width_*`
-- `tail` (optional, markdown string): preferred section tail field
-- `conclusion` (optional, markdown string): legacy alias for `tail`
+- `tail` (optional, markdown string): text rendered after the content
 - `cta` (optional, array of CTA items): rendered via `ctaItem`
 - `decor` (optional, array): decorative media list rendered at the end of the section
   - item fields: `type` (optional, string), `image` (required, string URL/path), `width` (required, number|string), `height` (required, number|string)
@@ -254,7 +257,7 @@ Inputs (`data` object):
 Behavior:
 - If used with `{% call %}`, caller HTML is rendered inside `.section__container`.
 - `data.content` and caller content can be used together.
-- `tail`/`conclusion`, if present, is rendered after content container(s) in `.section__tail`.
+- `tail`, if present, is rendered after content container(s) in `.section__tail`.
 - `cta`, if present, is rendered in `.section__cta` via shared `ctaItem`.
 - Each decor item is rendered as `<picture class="section__decor ...">` with nested `<img class="section__decor-image">` after content/tail.
 - If `decor[i].type` is provided, `section` adds modifier class `section__decor_type_<type>` automatically.
@@ -387,7 +390,7 @@ Behavior:
 ## designSolution
 
 Source: `src/_includes/design-solution.njk`  
-Signature: `designSolution(data = {}, baseUrl = '')`
+Signature: `designSolution(data = {}, baseUrl = '', embedHost = '')`
 
 Inputs (`data` object):
 - `images` (optional, array): media slides
@@ -399,15 +402,16 @@ Inputs (`data` object):
 - `secondary` (optional, array): second row of details
   - detail fields: `heading` (optional, plain string), `items` (optional, array of markdown strings), `content` (optional, markdown string)
 - `baseUrl` (optional, string): page URL used to resolve short image filenames in `images[].src`
+- `embedHost` (required with `prototype`, string): site host without protocol for the Figma `embed-host` param; layouts pass `global.domain`
 
 Behavior:
 - Renders standalone `design-solution` block intended to be mixed into `section__container`.
 - If `images.length > 1`, composes the standalone `slider` macro/block.
 - If exactly one image is passed, composes the standalone `picture` macro/block (without slider controls).
 - If `images` are not provided and `prototype.src` is set, composes the standalone `slider` macro/block with a single iframe slide (without slider controls).
-- Primary and secondary details render through the standalone `design-solution-list` block; the first two primary items render shared icons before their headings.
+- Primary and secondary details render through the standalone `design-solution-list` block; the first two primary items render shared icons before their headings, and the first one adds the `simple-arrows/arrowhead_right` connector icon.
 - For `prototype`, macro normalizes `figma.com/proto` URLs to `embed.figma.com/proto` and appends fixed params on render:
-  `scaling=contain&content-scaling=responsive&hide-ui=1&embed-host=arturtrifonov.com`.
+  `scaling=contain&content-scaling=responsive&hide-ui=1&embed-host=<embedHost>`.
 - If the source URL already contains Figma share params (`t`, `scaling`, `content-scaling`, `hide-ui`, `embed-host`), macro strips them before appending the fixed params.
 - `page-id` is preserved from the source URL when present; if absent, it is not added automatically.
 

@@ -33,7 +33,6 @@
 	display: grid;
 	gap: var(--design-solution-list-gap);
 	grid-template-columns: repeat(var(--design-solution-list-columns), minmax(0, 1fr));
-	margin: 0;
 }
 
 /* Design solution list item */

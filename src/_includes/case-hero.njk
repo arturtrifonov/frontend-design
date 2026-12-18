@@ -16,7 +16,7 @@
 		{% if heroImage %}
 			<div class="case-hero__img">
 				<picture class="case-hero__picture{% if heroPictureClass %} {{ heroPictureClass }}{% endif %}">
-					<img src="{{ heroImagePath }}" alt="{{ hero.image_alt or '' }}">
+					<img src="{{ heroImagePath }}" alt="{{ hero.image_alt or '' }}" width="{{ hero.image_width }}" height="{{ hero.image_height }}">
 				</picture>
 			</div>
 		{% endif %}

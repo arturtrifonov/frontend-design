@@ -1,7 +1,7 @@
 {% from 'cta-item.njk' import ctaItem %}
 
 {% macro section(data = {}) %}
-	{% set sectionTail = data.tail or data.conclusion %}
+	{% set sectionTail = data.tail %}
 	{% set sectionClasses = [
 		'main__section',
 		'section',

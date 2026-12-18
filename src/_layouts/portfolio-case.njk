@@ -44,7 +44,7 @@ layout: page.njk
 		{% endfor %}
 		{% if item.content and item.content.length and item.content[0].type %}
 				{% call section({
-					pretitle: item.eyebrow or item.pretitle,
+					pretitle: item.eyebrow,
 					heading: item.heading,
 					lead: item.lead,
 					content: '',
@@ -52,7 +52,6 @@ layout: page.njk
 					extra_class: sectionExtraClass,
 					content_columns: item.content_columns,
 					tail: item.tail,
-					conclusion: item.conclusion,
 					decor: sectionDecor
 			}) %}
 				{% for contentItem in item.content %}
@@ -62,25 +61,24 @@ layout: page.njk
 						{{ contentColumns(contentItem) }}
 					{% elif contentItem.type == 'content-text' %}
 						{{ contentText(contentItem) }}
-					{% elif contentItem.type == 'table' or contentItem.type == 'content-table' %}
+					{% elif contentItem.type == 'table' %}
 						{{ contentTable(contentItem) }}
-					{% elif contentItem.type == 'datatable' or contentItem.type == 'data-table' %}
+					{% elif contentItem.type == 'datatable' %}
 						{{ datatable(contentItem) }}
-					{% elif contentItem.type == 'design-solution' or contentItem.type == 'design-prototype' %}
-						{{ designSolution(contentItem, page.url) }}
+					{% elif contentItem.type == 'design-solution' %}
+						{{ designSolution(contentItem, page.url, global.domain | replace('https://', '')) }}
 					{% endif %}
 				{% endfor %}
 			{% endcall %}
 		{% else %}
 				{{ section({
-					pretitle: item.eyebrow or item.pretitle,
+					pretitle: item.eyebrow,
 					heading: item.heading,
 					lead: item.lead,
 					content: item.content,
 					theme: theme,
 					extra_class: sectionExtraClass,
 					tail: item.tail,
-					conclusion: item.conclusion,
 					decor: sectionDecor
 			}) }}
 		{% endif %}

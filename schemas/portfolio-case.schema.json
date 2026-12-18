@@ -107,6 +107,9 @@
 			"description": "Case hero. heading and lead fall back to the root heading and description.",
 			"type": "object",
 			"additionalProperties": false,
+			"dependencies": {
+				"image": ["image_width", "image_height"]
+			},
 			"properties": {
 				"heading": { "$ref": "#/definitions/text" },
 				"lead": { "$ref": "#/definitions/markdown" },
@@ -114,6 +117,8 @@
 					"description": "File name in img/ or an absolute path.",
 					"$ref": "#/definitions/text"
 				},
+				"image_width": { "$ref": "#/definitions/imageSize" },
+				"image_height": { "$ref": "#/definitions/imageSize" },
 				"image_alt": { "type": "string" },
 				"picture_tone": {
 					"description": "Background behind the hero image.",
@@ -143,10 +148,6 @@
 					"enum": [2, 3, 4, 5]
 				},
 				"tail": {
-					"description": "Text after the content. Takes priority over conclusion.",
-					"$ref": "#/definitions/markdown"
-				},
-				"conclusion": {
 					"description": "Text after the content.",
 					"$ref": "#/definitions/markdown"
 				},

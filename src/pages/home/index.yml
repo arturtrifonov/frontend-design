@@ -6,6 +6,8 @@ hero:
   heading_suffix: — Product Designer
   text: I build data-heavy interfaces, scalable systems, and analytics tools, turning complexity into calm
   image: /img/home/hero.png
+  image_width: 963
+  image_height: 1046
   image_alt: Artur Trifonov portrait
   cta:
     - text: Watch intro

@@ -6,7 +6,7 @@
 	{% if hasImage %}
 		<div class="hero__img">
 			<picture class="hero__picture">
-				<img src="{{ hasImage }}" alt="{{ hero.image_alt or '' }}">
+				<img src="{{ hasImage }}" alt="{{ hero.image_alt or '' }}" width="{{ hero.image_width }}" height="{{ hero.image_height }}">
 			</picture>
 		</div>
 	{% endif %}

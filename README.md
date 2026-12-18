@@ -28,7 +28,7 @@ Macro contracts are documented in:
 - `npm run build` — production build
 - `npm run lint:css` — stylelint check
 - `npm run lint:data` — YAML content contracts validation (portfolio cases are checked against `schemas/portfolio-case.schema.json`)
-- `npm run lint:all:strict` — mandatory full lint suite (`css` + `data` + strict contracts)
+- `npm run lint:all:strict` — mandatory full lint suite (`js` + `css` + `data` + strict contracts + build and HTML validation); CI runs it on every push and pull request
 - `npm run fix:css` — stylelint autofix
 
 ## Project Structure

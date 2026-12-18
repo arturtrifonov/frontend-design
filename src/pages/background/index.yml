@@ -3,6 +3,8 @@ hero:
   heading: My design journey
   text: "Over time, I moved from web design to complex product UI: data-heavy interfaces, design systems, and implementation-ready specs"
   image: /img/background/hero.png
+  image_width: 681
+  image_height: 753
   image_alt: Background page hero illustration
   cta:
     - text: Check portfolio

@@ -21,3 +21,9 @@
 	display: grid;
 	margin: 0;
 }
+
+/* Design solution list */
+
+.design-solution__list {
+	margin: 0;
+}

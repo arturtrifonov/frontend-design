@@ -36,8 +36,6 @@ This file is the source of truth for implementation rules that AI agents must fo
 ## JavaScript Quality Gates
 
 - Run `npm run lint:js` when JS files are changed.
-- `lint:js` currently excludes `src/js/modules/gallery.js` and `src/js/modules/loader.js` as temporary legacy modules that are not active in `src/js/index.js`.
-- If any excluded module is re-enabled or edited as part of a task, remove its exclusion and fix its lint errors in the same task.
 
 ## Implementation Priority (Mandatory)
 
