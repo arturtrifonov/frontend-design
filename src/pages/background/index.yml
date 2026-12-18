@@ -25,15 +25,25 @@ sections:
   - id: current-position
     pretitle: Now
     heading: Current position
+    lead: "I design the interface of a desktop tool for working with databases: data-heavy screens, complex workflows, and the design foundations behind them."
+    timeline:
+      date: July 2026 – Present
+      company: DBeaver
+      role: UX Designer
+      description: A universal tool for developers, analysts, and administrators who work with databases
+
+  - id: cloud-tools
+    pretitle: Fintech
+    heading: Cloud tools
     lead: "I designed tools for cloud infrastructure analytics and planning, helping large fintech companies manage complex ecosystems of services, products, and environments:"
     details:
       - "[**Cloud Cost Explorer**](/portfolio/cloud-cost-explorer/) — helps understand cloud spend, track trends, forecast usage, and identify optimization options;"
       - "**Utilization Monitor** — helps detect underused resources across projects, products, environments, etc;"
       - "**Infrastructure Planner** — supports infrastructure and budget longterm planning;"
       - "**Dashboard Builder** — gives a flexible way to create custom reports and explore operational data."
-    conclusion: "I also built and maintain [**Mars Design System**](/portfolio/mars-design-system/), which became the foundation for the company’s products and improved consistency, scalability, and quality"
+    conclusion: "I also built and maintained [**Mars Design System**](/portfolio/mars-design-system/), which became the foundation for the company’s products and improved consistency, scalability, and quality"
     timeline:
-      date: August 2021 – Present
+      date: August 2021 – July 2026
       company: CloudTech
       role: Senior Product Designer
       description: Creating tools for BI, cloud management, and cost planning — for fintech products in multicloud environments
