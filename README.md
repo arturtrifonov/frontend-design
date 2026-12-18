@@ -49,7 +49,7 @@ Every local `<img>` in the built HTML goes through `@11ty/eleventy-img` (see `.e
 
 - raster images get WebP sources plus a fallback in the original format, written to `dist/img/optimized/`;
 - an image with a `width` attribute gets that width (1x) and a 2x variant when the source is at least that big; images without `width` keep their original size and get `width`/`height` added;
-- SVG files are copied as they are; remote images (`http…`) are left untouched;
+- SVG and remote images (`http…`) are left untouched, markup included;
 - in `npm run start` images are generated on request, so the dev server stays fast.
 
 Commit original high-resolution files; do not export pre-compressed copies.

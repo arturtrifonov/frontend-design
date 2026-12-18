@@ -253,13 +253,16 @@ markdown.renderer.rules.image = (tokens, idx, options, env, self) => {
 	return `<span class="article-image"><a href="${escapedSrc}" class="article-image__link">${imageMarkup}${titleMarkup}</a></span>`;
 };
 
-// Runs before the image transform: skips remote images and requests 1x and 2x
+// Runs before the image transform: skips remote and SVG images and requests 1x and 2x
 // variants for images with an explicit width (the 2x one only when the source is big enough).
+// SVG is skipped because the transform would replace its <picture> wrapper with a bare <img>.
 function prepareImagesForOptimization(tree) {
 	tree.match({ tag: 'img' }, (node) => {
 		const attrs = node.attrs ?? {};
 
-		if (/^https?:\/\//.test(attrs.src ?? '')) {
+		const src = attrs.src ?? '';
+
+		if (/^https?:\/\//.test(src) || /\.svg(\?|#|$)/i.test(src)) {
 			attrs['eleventy:ignore'] = '';
 			return node;
 		}
@@ -460,7 +463,6 @@ module.exports = function (config) {
 
 	config.addPlugin(eleventyImageTransformPlugin, {
 		formats: ['webp', 'auto'],
-		svgShortCircuit: true,
 		outputDir: 'dist/img/optimized/',
 		urlPath: '/img/optimized/',
 		htmlOptions: {
