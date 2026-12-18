@@ -262,7 +262,7 @@ Behavior:
 - Each decor item is rendered as `<picture class="section__decor ...">` with nested `<img class="section__decor-image">` after content/tail.
 - If `decor[i].type` is provided, `section` adds modifier class `section__decor_type_<type>` automatically.
 - Decor visibility is type-driven; items without dedicated `section__decor_type_*` styles remain hidden by default.
-- Decor `<img>` is rendered with `aria-hidden="true"` and fixed `alt=""`.
+- Decor `<img>` is rendered with a fixed `alt=""`, which already hides it from assistive technology.
 
 Constraints:
 - Use either markdown content (`data.content`) or caller HTML for structured blocks; avoid mixing when not needed.

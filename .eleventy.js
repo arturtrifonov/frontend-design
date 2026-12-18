@@ -16,6 +16,8 @@ const typograf = new Typograf({
 	locale: ['en-GB']
 });
 typograf.setSetting('common/nbsp/beforeShortLastWord', 'lengthLastWord', 999);
+// Keeps authored dashes: the rule turns en dashes in ranges into em dashes and doubles the space before them.
+typograf.disableRule('en-GB/dash/main');
 
 const DEFAULT_I18N_CONFIG = {
 	defaultLocale: 'en',
