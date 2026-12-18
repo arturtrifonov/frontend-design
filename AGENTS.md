@@ -111,8 +111,9 @@ Forbidden:
 - Prefer simple and clean naming over over-specific/double naming. If both are valid, choose the simpler name.
 - Prefer composition via mixed BEM blocks over deep element trees. Avoid structures like `block__meta-item`, `block__meta-term`, `block__meta-value`; split these into small mixed blocks when possible.
 - Prefer `heading` naming over `title` naming for markup/data fields in page sections and case cards.
-- Raster images must be wrapped in `<picture>` (required baseline for future responsive/image optimization pipeline).
+- Raster images must be wrapped in `<picture>`: the build-time image transform (`@11ty/eleventy-img` in `.eleventy.js`) fills it with WebP sources and keeps the `<picture>` classes.
 - All images must have explicit dimensions in markup (`width` and `height`), including `img` and `svg`.
+- An image `width` is its 1x display width: the transform outputs that width and a 2x variant when the source is large enough. Do not resize or convert images by hand; commit the original files.
 - Inline styles are allowed only for explicit, data-driven exceptions where class-only styling is impractical (for example table `colgroup` width/min/max values). Do not use inline styles as a default styling method.
 
 ## Markdown Output Integrity (Mandatory)

@@ -43,6 +43,17 @@ Macro contracts are documented in:
 - `schemas` — JSON Schemas for content files
 - `src/sitemap.njk`, `src/robots.njk` — generated `sitemap.xml` and `robots.txt`
 
+## Images
+
+Every local `<img>` in the built HTML goes through `@11ty/eleventy-img` (see `.eleventy.js`):
+
+- raster images get WebP sources plus a fallback in the original format, written to `dist/img/optimized/`;
+- an image with a `width` attribute gets that width (1x) and a 2x variant when the source is at least that big; images without `width` keep their original size and get `width`/`height` added;
+- SVG files are copied as they are; remote images (`http…`) are left untouched;
+- in `npm run start` images are generated on request, so the dev server stays fast.
+
+Commit original high-resolution files; do not export pre-compressed copies.
+
 ## Link Previews and SEO
 
 `src/_layouts/page.njk` builds the meta description, canonical URL and Open Graph tags for every page:

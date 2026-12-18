@@ -11,6 +11,7 @@ const highlightjs = require('highlight.js/lib/common');
 const esbuild = require('esbuild');
 const { minify: minifyHtml } = require('html-minifier-terser');
 const Typograf = require('typograf');
+const { eleventyImageTransformPlugin } = require('@11ty/eleventy-img');
 const typograf = new Typograf({
 	locale: ['en-GB']
 });
@@ -250,6 +251,30 @@ markdown.renderer.rules.image = (tokens, idx, options, env, self) => {
 	return `<span class="article-image"><a href="${escapedSrc}" class="article-image__link">${imageMarkup}${titleMarkup}</a></span>`;
 };
 
+// Runs before the image transform: skips remote images and requests 1x and 2x
+// variants for images with an explicit width (the 2x one only when the source is big enough).
+function prepareImagesForOptimization(tree) {
+	tree.match({ tag: 'img' }, (node) => {
+		const attrs = node.attrs ?? {};
+
+		if (/^https?:\/\//.test(attrs.src ?? '')) {
+			attrs['eleventy:ignore'] = '';
+			return node;
+		}
+
+		const width = Number.parseInt(attrs.width, 10);
+
+		if (String(width) === String(attrs.width) && !attrs['eleventy:widths']) {
+			attrs['eleventy:widths'] = `${width},${width * 2}`;
+			attrs.sizes = attrs.sizes ?? `(max-width: ${width}px) 100vw, ${width}px`;
+		}
+
+		return node;
+	});
+
+	return tree;
+}
+
 module.exports = function (config) {
 	const isProduction = process.env.ELEVENTY_ENV === 'production';
 	const byOrder = (a, b) => (a.data.order ?? 0) - (b.data.order ?? 0);
@@ -424,6 +449,22 @@ module.exports = function (config) {
 	].forEach(
 		path => config.addPassthroughCopy(path)
 	);
+
+	// Images
+
+	// Keeps boolean attributes like `download` bare when the HTML is re-rendered.
+	config.htmlTransformer.setPosthtmlProcessOptions({ recognizeNoValueAttribute: true });
+	config.htmlTransformer.addPosthtmlPlugin('html', () => prepareImagesForOptimization);
+
+	config.addPlugin(eleventyImageTransformPlugin, {
+		formats: ['webp', 'auto'],
+		svgShortCircuit: true,
+		outputDir: 'dist/img/optimized/',
+		urlPath: '/img/optimized/',
+		htmlOptions: {
+			fallback: 'smallest'
+		}
+	});
 
 	config.addWatchTarget('src/publications/**/*.md');
 	config.addWatchTarget('src/_data/i18n.yml', { resetConfig: true });
